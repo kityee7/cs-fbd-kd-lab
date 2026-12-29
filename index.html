@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS, FBD and KD: Straight or Curved</title>
+<meta name="description" content="Practise coordinate systems, free-body diagrams and kinetic diagrams for rectilinear and curvilinear motion. Dynamics, Chapter 3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--soft:#50607f;--red:#d90f0f;--blue:#1717c9;--page:#e9f0fa;--grid:#d5e3f5;--line:#a9bbd6;--peach:#fde6d3;--good:#0a6b35;--goodbg:#dff5e7;--badbg:#fde3e3;--bad:#a80d0d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+header{padding:10px 16px 6px;max-width:1160px;margin:auto}
+h1{font-size:1.12rem;line-height:1.2;margin:0;color:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:2px solid var(--blue)}
+nav div{display:grid;grid-template-columns:repeat(2,1fr);max-width:1160px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+nav button{min-height:52px;border:0;background:none;font-weight:700;padding:0 2px;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+main{max-width:1160px;margin:auto;display:grid}
+.fig{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.fig svg{display:block;width:100%;height:auto;max-height:52vh;user-select:none;-webkit-user-select:none}
+.panel{padding:14px 16px 40px;min-width:0}
+.panel h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.marks{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:var(--soft)}
+.marks b{color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.btn{flex:1 1 0;min-height:52px;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m,i{font-family:"STIX Two Text",Cambria,Georgia,serif}
+.m{font-size:1.18em}
+sub{font-size:.7em;line-height:0}
+.sign{background:var(--peach);padding:10px 12px;margin:14px 0;border-radius:4px}
+.fb{padding:12px;border-radius:4px;margin:0 0 12px}
+.fb:empty{display:none}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.info{background:var(--peach)}
+.fb div+div{margin-top:6px}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;flex:1 1 100%;min-height:58px;font-size:1.1rem}
+footer{max-width:1160px;margin:auto;padding:0 16px 28px;color:var(--soft);font-size:1rem}
+svg text{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:21px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+@media(min-width:860px){
+ header{padding:22px 24px 14px}h1{font-size:1.9rem}
+ main{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:28px;padding:24px;align-items:start}
+ .fig{border:1px solid var(--line);position:sticky;top:78px}.fig svg{max-height:calc(100vh - 110px)}
+ .panel{padding:0}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:859px){
+ main{grid-template-columns:1fr 1fr}.fig{position:sticky;top:54px;align-self:start}.fig svg{max-height:calc(100vh - 56px)}nav button{min-height:46px}
+}
+.r{color:var(--red)}.b{color:var(--blue)}
+.story{font-size:1.25rem;font-weight:700;margin:0 0 10px;line-height:1.3}
+.seg{margin-bottom:10px}
+.wide{width:100%;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px}td{padding:9px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.big{font-size:2.2rem;font-weight:700;margin:0 0 6px;line-height:1.1}
+[hidden]{display:none!important}
+svg .it{font-style:italic}svg .fr{fill:var(--red)}svg .fk{fill:var(--blue)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.quad>div{background:#fff;min-width:0}.quad h3{font-size:1rem;margin:0;padding:6px 8px 0;line-height:1.2}
+.fig .quad svg,.sum .quad svg{max-height:none}
+.sum{border:1px solid var(--line);margin-bottom:12px}.sum .quad svg{display:block;width:100%}
+.note{padding:4px 10px 10px;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 10px;padding:0;list-style:none;text-align:center;font-size:1rem}
+.steps li{border-bottom:6px solid var(--line);padding-bottom:3px;color:var(--soft)}
+.steps .now{border-color:var(--ink);color:var(--ink);font-weight:700}.steps .ok{border-color:var(--good)}.steps .no{border-color:#e09a00}
+.pad{background:#fff;border:2px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:crosshair}
+.pad svg{display:block;width:100%;max-height:44vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.chips button{min-height:54px;border:2px solid var(--line);border-radius:8px;background:#fff;padding:2px;line-height:1.15}
+.chips small{display:block;font-size:.82rem;color:var(--soft)}
+.chips .on{border-color:var(--good);border-width:3px}
+.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.chips [aria-pressed=true] small{color:#fff}
+.chips .plain{font-size:1rem}
+.eqs{background:#fff;border:1px solid var(--line);padding:4px 12px;margin-bottom:12px}.eqs div{padding:7px 0;overflow-wrap:anywhere}.eqs div+div{border-top:1px solid var(--line)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red)}
+label.sl{display:block}label.sl b{float:right}
+.story{margin-bottom:6px}
+td:nth-child(2){text-align:right;font-weight:700;padding-right:14px}th{text-align:right;padding:0 0 6px}th:first-child{text-align:left}th:nth-child(2){padding-right:14px}
+@media(max-width:859px){header{padding-bottom:4px}.game header{display:none}.game .fig svg{max-height:27vh}}
+@media(min-width:860px){.pad svg{max-height:38vh}}
+</style>
+</head>
+<body>
+<header><h1>CS, FBD and KD: straight or curved?</h1></header>
+<nav><div role="tablist" aria-label="Activities">
+<button role="tab" data-t="compare">Compare</button><button role="tab" data-t="draw">Draw it</button>
+</div></nav>
+<main><div class="fig" id="fig"></div><section class="panel" id="panel"></section></main>
+<footer>Dynamics by SaraLKY. Chapter 3: force and acceleration.</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI,RD=PI/180,pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=d=>((d%360)+360)%360,gap=(a,b)=>{const d=nm(a-b);return d>180?360-d:d};
+const m=s=>`<span class="m">${s}</span>`;
+let tab='compare',raf=0,Q=null,G=null;
+
+// ---------- names: [letter, subscript, plain words] ----------
+const NAME={x:['x','','straight'],y:['y','','straight'],t:['t','','tangential'],n:['n','','normal axis'],
+ W:['W','','weight'],N:['N','','normal force'],Ff:['F','f','friction'],T:['T','','tension'],F:['F','','applied'],ma:['ma','','mass × acc.'],Fc:['F','c','centrifugal'],
+ max:['ma','x',''],may:['ma','y',''],mat:['ma','t',''],man:['ma','n','']};
+const H=k=>m(`<i>${NAME[k][0]}</i>${NAME[k][1]?`<sub>${NAME[k][1]}</sub>`:''}`);
+const S=(k,z)=>`<tspan class="it">${NAME[k][0]}</tspan>`+(NAME[k][1]?`<tspan font-size="14" dy="5">${NAME[k][1]}</tspan>`:'')+(z?`<tspan${NAME[k][1]?' dy="-5"':''}> = 0</tspan>`:'');
+const O=m('<i>O</i>′');
+
+// ---------- drawing. Angles are in degrees, counter-clockwise from the right ----------
+const at=(x,y,r,d)=>[x+r*Math.cos(d*RD),y-r*Math.sin(d*RD)];
+const txt=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const line=(a,b,st)=>`<path d="M${a}L${b}" fill="none" ${st}/>`;
+const DASH='stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 5"';
+function arrow(x,y,d,L,col,w,label,c,dash,far=15){
+ const u=Math.cos(d*RD),v=-Math.sin(d*RD),h=Math.min(15,L*.6),k=h*.55,X=x+u*L,Y=y+v*L,bx=X-u*h,by=Y-v*h;
+ return `<path d="M${x} ${y}L${bx} ${by}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="6 5"':''}/><path d="M${X} ${Y}L${bx-v*k} ${by+u*k}L${bx+v*k} ${by-u*k}Z" fill="${col}"/>`+(label?txt(X+u*far*(1+.35*Math.abs(u)),Y+v*far,label,c):'')}
+// out: put the number outside the angle, past the second line
+function arc(x,y,r,a,b,label,far=16,out){
+ let d=((b-a+540)%360)-180;const p=at(x,y,r,a),q=at(x,y,r,a+d);
+ return `<path d="M${p}A${r} ${r} 0 0 ${d>0?0:1} ${q}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`+txt(...(out?at(x,y,r+far,a+d+Math.sign(d)*26):at(x,y,r+far,a+d/2)),`<tspan font-size="17">${label}</tspan>`)}
+const box=(x,y,d,w=44,h=30,f='#f6a548')=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${f}" stroke="#14213d" stroke-width="2" transform="translate(${x} ${y}) rotate(${-d})"/>`;
+const ball=(x,y,r=14)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6a548" stroke="#14213d" stroke-width="2"/>`;
+const svg=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
+const motion=(x,y,d,L=52)=>{const p=at(x,y,-L/2,d);return arrow(p[0],p[1],d,L,'#1c8a4b',7)};
+const centre=(x,y,a='start')=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--ink)"/>`+txt(x+(a==='start'?9:-9),y+2,'<tspan class="it">O</tspan>′','',a);
+const GROUND='fill="#d9cdbb" stroke="#7a6a52" stroke-width="2.5"';
+
+// draws a set of arrows from one point. Arrows that share a direction are moved apart
+function bunch(x,y,set,o){
+ let s='';const seen=[];
+ for(const[k,d]of Object.entries(set)){
+  const z=d==='zero',a=z?o.zero[k]:d;
+  const same=seen.filter(q=>gap(q,a)<8).length;seen.push(a);
+  const[px,py]=at(x,y,same*15,a+90);
+  s+=arrow(px,py,a,o.L-same*24-(z?o.L*.25:0),z?'#8a93a8':o.col,o.w,S(k,z),z?'':o.c,z,o.far)}
+ return s}
+const CSO=L=>({L,col:'var(--ink)',w:3,c:'',zero:{},far:12}),FO=L=>({L,col:'var(--red)',w:4.5,c:'fr',zero:{}}),KO=(L,z)=>({L,col:'var(--blue)',w:4.5,c:'fk',zero:z,far:21});
+const body=(q,x,y,k=1)=>q.body==='ball'?ball(x,y,17*k):box(x,y,q.tilt,60*k,40*k);
+const first=v=>Array.isArray(v)?v[0]:v;
+const forces=q=>Object.fromEntries(Object.entries(q.f).map(([k,v])=>[k,first(v)]));
+const axes=q=>q.kind==='x'?{x:q.move,y:q.perp}:{t:q.move,n:q.perp};
+const kin=q=>q.kind==='x'?{max:q.move,may:'zero'}:{mat:q.tz?'zero':q.move,man:q.perp};
+const zeros=q=>({may:q.perp,mat:q.move,max:q.move,man:q.perp});
+// the angle between W and the line perpendicular to the path, as drawn in the notes
+function angleMark(q,x,y,r,L){
+ let s='';const p=gap(q.perp,270)<90?q.perp:q.perp+180;
+ if(gap(p,270)>4)s+=line([x,y],at(x,y,L,p),DASH)+arc(x,y,r,270,p,Math.round(gap(p,270))+'°',16,true);
+ if(q.f.F!==undefined&&gap(q.f.F,q.move)>4&&gap(q.f.F,q.move)<86)s+=line([x,y],at(x,y,L*.9,q.move),DASH)+arc(x,y,r,q.move,q.f.F,Math.round(gap(q.f.F,q.move))+'°',20);
+ return s}
+const dCS=q=>{const a=axes(q),v=Object.values(a),[ox,oy]=[-1,1].map((_,i)=>v.reduce((s,d)=>s+(i?-Math.sin(d*RD):Math.cos(d*RD)),0)*27);return svg(200,176,bunch(100-ox,88-oy,a,CSO(56)),'Coordinate system')};
+const dFBD=q=>svg(200,176,body(q,100,88,.75)+angleMark(q,100,88,30,60)+bunch(100,88,forces(q),FO(60)),'Free-body diagram');
+const dKD=q=>svg(200,176,body(q,100,88,.75)+bunch(100,88,kin(q),KO(50,zeros(q))),'Kinetic diagram');
+
+// ---------- equations, worked out from the same arrows ----------
+function sum(q,ax){
+ const out=[];
+ for(const[k,v]of Object.entries(forces(q))){
+  const g=gap(v,ax);if(Math.abs(g-90)<1)continue;
+  const a=g>90?180-g:g,th=Math.round(q.th);let t=H(k);
+  if(a>1)t+=Math.abs(a-q.th)<1?` cos ${th}°`:` sin ${th}°`;
+  out.push([g<90?1:-1,t])}
+ out.sort((a,b)=>b[0]-a[0]);
+ return out.map(([s,t],i)=>(s<0?(i?' − ':'−'):i?' + ':'')+t).join('')||'0'}
+const eq=q=>{const[a,b]=Object.keys(axes(q)),M=k=>H('ma'+k),sg=k=>m('Σ<i>F</i><sub>'+k+'</sub>');
+ return `<div>${sg(a)} = ${M(a)}<br>${m(sum(q,q.move)+' = '+(q.tz?'0':M(a)))}</div><div>${sg(b)} = ${M(b)}<br>${m(sum(q,q.perp)+' = '+(q.kind==='x'?'0':'<i>mv</i>²/<i>ρ</i>'))}</div>`};
+
+// ---------- compare ----------
+const C={type:'line',a:30,dir:1,rough:true,run:false,s:.45,note:''};
+function cState(){
+ const T=C.type==='hill'?-C.a:C.a,N=90+T,mv=C.dir>0?T:T+180,f={W:270,N};if(C.rough)f.Ff=mv+180;
+ return{kind:C.type==='line'?'x':'t',move:nm(mv),perp:nm(C.type==='hill'?N+180:N),f,tilt:T,body:'box',th:Math.abs(C.a),T}}
+function cScene(q){
+ let s='',x,y;const g=Math.round(q.th),mk=(cx,cy,a,b)=>g<4?'':arc(cx,cy,36,a,b,g+'°',17,g<18);
+ if(C.type==='line'){
+  const L=Math.min(178,120/Math.max(.2,Math.sin(q.th*RD))),a=[12,164],b=at(...a,L,q.th);
+  s+=`<path d="M${a}L${b}L${[b[0],164]}Z" ${GROUND}/>`;const p=at(...a,L*(.2+.62*C.s),q.th);[x,y]=at(...p,11,q.T+90);s+=mk(...a,0,q.th);
+ }else if(C.type==='valley'){
+  const cx=100,cy=34,r=112;s+=`<path d="M${at(cx,cy,r,-155)}A${r} ${r} 0 0 0 ${at(cx,cy,r,-25)}V174H${at(cx,cy,r,-155)[0]}Z" ${GROUND}/>`;
+  [x,y]=at(cx,cy,r-11,-90+C.a);s+=line([x,y],[cx,cy],DASH)+line([cx,cy],[cx,cy+r],DASH)+mk(cx,cy,-90,-90+C.a)+centre(cx,cy)
+ }else{
+  const cx=100,cy=152,r=78;s+=`<path d="M${at(cx,cy,r,168)}A${r} ${r} 0 0 1 ${at(cx,cy,r,12)}V174H${at(cx,cy,r,168)[0]}Z" ${GROUND}/>`;
+  [x,y]=at(cx,cy,r+11,90-C.a);s+=line([x,y],[cx,cy],DASH)+line([cx,cy],[cx,cy-r],DASH)+mk(cx,cy,90,90-C.a)+centre(cx,cy)}
+ s+=box(x,y,q.tilt,30,20);const p=at(x,y,24,q.T+90);
+ return svg(200,176,s+motion(p[0],p[1],q.move,34),'The box and its path')}
+const TALK={
+ line:()=>`<div><b>Straight path. Use ${H('x')} and ${H('y')}.</b></div><div>${H('x')} follows the motion. The box cannot leave the surface. ${H('may')} is zero.</div>`,
+ valley:()=>`<div><b>Curved path. Use ${H('t')} and ${H('n')}.</b></div><div>The FBD shows the same forces as the ramp. ${H('n')} points to ${O} above. ${H('man')} is not zero.</div>`,
+ hill:()=>`<div><b>Curved path. Use ${H('t')} and ${H('n')}.</b></div><div>${O} is now below. ${H('n')} points into the hill. ${H('N')} still pushes away from the surface.</div>`};
+function cDraw(){
+ const q=cState();
+ $('#c1').innerHTML=cScene(q);$('#c2').innerHTML=dCS(q);$('#c3').innerHTML=dFBD(q);$('#c4').innerHTML=dKD(q);
+ $('#talk').innerHTML=(C.note?`<div>${C.note}</div>`:'')+TALK[C.type]();
+ const w=`${H('W')} cos ${Math.round(q.th)}°`;
+ $('#eqs').innerHTML=eq(q)+`<div><b>Normal force</b><br>${m(H('N')+' = '+w+(C.type==='line'?'':(C.type==='valley'?' + ':' − ')+'<i>mv</i>²/<i>ρ</i>'))}</div>`;
+ $('#oa').textContent=Math.round(Math.abs(C.a))+'°'+(C.type==='line'?'':C.a<0?' on the left':' on the right');if(document.activeElement!==$('#sa')||C.run)$('#sa').value=C.a;
+ $$('#ty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===C.type));
+ $$('#di button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===C.dir));
+ $('#ro').setAttribute('aria-pressed',C.rough);$('#pl').textContent=C.run?'Pause':'Play'}
+function limits(){const s=$('#sa');s.min=C.type==='line'?10:-50;s.max=C.type==='line'?45:50;if(C.type==='line')C.a=Math.min(45,Math.max(10,Math.abs(C.a)))}
+function compare(){
+ document.body.className='';
+ $('#fig').innerHTML=`<div class="quad"><div><h3>Situation</h3><div id="c1"></div></div><div><h3>Coordinate system</h3><div id="c2"></div></div><div><h3>Free-body diagram</h3><div id="c3"></div></div><div><h3>Kinetic diagram</h3><div id="c4"></div></div></div>`;
+ $('#panel').innerHTML=`<h2>Change the path. What changes in the diagrams?</h2>
+ <div class="seg" id="ty"><button data-v="line">Straight</button><button data-v="valley">Valley</button><button data-v="hill">Hill</button></div>
+ <div class="fb info" id="talk"></div>
+ <div class="seg" id="di"><button data-v="-1">Move left</button><button data-v="1">Move right</button></div>
+ <div class="seg"><button id="pl"></button><button id="ro">Friction</button></div>
+ <label class="sl" for="sa">Slope at the box <b id="oa"></b></label><input type="range" id="sa" step="1">
+ <h2 style="margin-top:12px">Equations of motion</h2><div class="eqs" id="eqs"></div>
+ <div class="sign"><b>Three rules</b><br>1. Path decides the axes. Straight uses ${H('x')} and ${H('y')}. Curved uses ${H('t')} and ${H('n')}.<br>2. FBD shows forces only.<br>3. KD copies the axes and adds ${H('ma')}.</div>
+ <p>Try this. Press Straight, then Valley. The FBD shows the same forces. The axes and the KD change. That also changes the size of ${H('N')}.</p>`;
+ $$('#ty button').forEach(b=>b.onclick=()=>{C.type=b.dataset.v;C.note='';limits();cDraw()});
+ $$('#di button').forEach(b=>b.onclick=()=>{C.dir=+b.dataset.v;C.note='';cDraw()});
+ $('#ro').onclick=()=>{C.rough=!C.rough;cDraw()};
+ $('#pl').onclick=()=>{C.run=!C.run;C.note='';cDraw()};
+ $('#sa').oninput=e=>{C.a=+e.target.value;cDraw()};
+ limits();cDraw();let last=0;
+ const step=t=>{if(tab!=='compare')return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  if(C.run){
+   if(C.type==='line'){C.s+=C.dir*dt*.28;if(C.s>1)C.s=0;if(C.s<0)C.s=1;C.note='The axes keep the same direction all the way.'}
+   else{C.a+=C.dir*dt*20;if(Math.abs(C.a)>50){C.a=50*Math.sign(C.a);C.dir=-C.dir}C.note='The axes turn with the box all the way.'}
+   cDraw()}
+  raf=requestAnimationFrame(step)};
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
+
+// ---------- game situations ----------
+function ramp(th,rise,extra){
+ const foot=rise>0?[50,190]:[350,190],up=rise>0?th:180-th,L=Math.min(300,165/Math.sin(th*RD)),top=at(...foot,L,up);
+ const p=at(...foot,L*.52,up),n=rise>0?90+th:90-th,b=at(...p,15,n);
+ return `<path d="M${foot}L${top}L${[top[0],190]}Z" ${GROUND}/>`+arc(...foot,40,rise>0?0:180,up,th+'°',18)+(extra?extra(b,up,n,top):'')+box(b[0],b[1],rise>0?th:-th)}
+const beside=(b,n,d)=>{const p=at(...b,36,n);return motion(p[0],p[1],d)};
+const LIST=[
+ {id:'down',kind:'x',th:30,story:'A box slides down a rough slope.',body:'box',tilt:30,move:210,perp:120,f:{W:270,N:120,Ff:30},
+  draw:()=>ramp(30,1,(b,up,n)=>beside(b,n,210))},
+ {id:'push',kind:'x',th:30,story:'A force F pushes a crate up a rough slope.',body:'box',tilt:30,move:30,perp:120,f:{W:270,N:120,Ff:210,F:30},
+  draw:()=>ramp(30,1,(b,up,n)=>beside(b,n,30)+arrow(...at(...b,82,210),30,56,'var(--red)',5)+txt(...at(...b,94,206),'F','it fr'))},
+ {id:'floor',kind:'x',th:30,story:'A force F pulls a crate along a rough floor.',body:'box',tilt:0,move:0,perp:90,f:{W:270,N:90,Ff:180,F:30},
+  draw:()=>`<path d="M20 168H380V188H20Z" ${GROUND}/>`+box(170,152,0)+line([170,152],[290,152],DASH)+arrow(192,141,30,76,'var(--red)',5,'<tspan class="it">F</tspan>','fr')+arc(192,141,46,0,30,'30°',19)+motion(170,112,0)},
+ {id:'cable',kind:'x',th:35,story:'A cable pulls a mine car up a smooth slope.',body:'box',tilt:35,move:35,perp:125,f:{W:270,N:125,T:35},
+  draw:()=>ramp(35,1,(b,up,n,top)=>line(b,at(...top,15,n),'stroke="#14213d" stroke-width="3"')+`<circle cx="${at(...top,15,n)[0]}" cy="${at(...top,15,n)[1]}" r="8" fill="#8795a8" stroke="#14213d" stroke-width="2"/>`+beside(b,n,35))},
+ {id:'skier',kind:'x',th:25,story:'A skier slides down a rough slope.',body:'box',tilt:-25,move:335,perp:65,f:{W:270,N:65,Ff:155},
+  draw:()=>ramp(25,-1,(b,up,n)=>beside(b,n,335))},
+ {id:'rope',kind:'x',th:40,story:'A rope pulls a crate up a rough slope.',body:'box',tilt:-40,move:140,perp:50,f:{W:270,N:50,Ff:320,T:140},
+  draw:()=>ramp(40,-1,(b,up,n,top)=>line(b,at(...top,15,n),'stroke="#14213d" stroke-width="3"')+`<circle cx="${at(...top,15,n)[0]}" cy="${at(...top,15,n)[1]}" r="8" fill="#8795a8" stroke="#14213d" stroke-width="2"/>`+beside(b,n,140))},
+ {id:'swing',kind:'t',th:35,story:'A ball on a cord swings down to the lowest point.',body:'ball',tilt:0,move:215,perp:125,f:{W:270,T:125},
+  draw:()=>{const p=[200,18],b=at(...p,138,-55);return line(p,[200,172],DASH)+`<path d="M${at(...p,138,-150)}A138 138 0 0 0 ${at(...p,138,-30)}" fill="none" stroke="#5b88b8" stroke-width="2.5" stroke-dasharray="7 6"/>`+line(p,b,'stroke="#14213d" stroke-width="3"')+arc(...p,52,-90,-55,'35°',19)+centre(...p,'end')+ball(...b)+motion(...at(...p,170,-55),215)}},
+ {id:'low',kind:'t',th:0,tz:true,story:'A ball on a cord passes the lowest point of its swing.',body:'ball',tilt:0,move:0,perp:90,f:{W:270,T:90},
+  draw:()=>{const p=[200,18];return `<path d="M${at(...p,138,-150)}A138 138 0 0 0 ${at(...p,138,-30)}" fill="none" stroke="#5b88b8" stroke-width="2.5" stroke-dasharray="7 6"/>`+line(p,[200,156],'stroke="#14213d" stroke-width="3"')+centre(...p,'end')+ball(200,156)+motion(200,188,0)}},
+ {id:'loop',kind:'t',th:40,story:'A box moves up the inside of a smooth circular track.',body:'box',tilt:40,move:40,perp:130,f:{W:270,N:130},
+  draw:()=>{const p=[200,98],b=at(...p,81,-50);return `<circle cx="200" cy="98" r="96" fill="#fff" stroke="#7a6a52" stroke-width="5"/>`+line(p,[200,190],DASH)+line(p,b,DASH)+arc(...p,30,-90,-50,'40°',18)+centre(...p,'end')+box(...b,40,40,26)+motion(...at(...p,64,-22),40,42)}},
+ {id:'hill',kind:'t',th:35,story:'A box slides down a rough curved hill.',body:'box',tilt:-35,move:325,perp:235,f:{W:270,N:55,Ff:145},
+  draw:()=>{const p=[190,186],b=at(...p,137,55);return `<path d="M${at(...p,122,175)}A122 122 0 0 1 ${at(...p,122,5)}V200H${at(...p,122,175)[0]}Z" ${GROUND}/>`+line(p,[190,64],DASH)+line(p,b,DASH)+arc(...p,46,90,55,'35°',19)+centre(...p,'end')+box(...b,-35)+motion(...at(...p,172,55),325)}},
+ {id:'collar',kind:'t',th:30,story:'A force F pulls a collar over the top of a smooth curved rod.',body:'box',tilt:0,move:0,perp:270,f:{W:270,N:[270,90],F:30},
+  draw:()=>{const p=[200,188];return `<path d="M80 188A120 120 0 0 1 320 188" fill="none" stroke="#7a8aa0" stroke-width="10"/>`+line(p,[200,68],DASH)+centre(...p,'end')+line([200,68],[310,68],DASH)+box(200,68,0,44,28)+arrow(222,60,30,72,'var(--red)',5,'<tspan class="it">F</tspan>','fr')+arc(222,60,44,0,30,'30°',19)+motion(180,32,0)}},
+ {id:'proj',kind:'t',th:30,story:'A ball flies through the air after it is thrown. It is still rising.',body:'ball',tilt:0,move:30,perp:300,f:{W:270},
+  draw:()=>{const P=[165,104];let d='';for(let u=-130;u<=230;u+=10){const a=at(...P,u,30),b=at(...a,u*u*.0019,300);d+=(d?'L':'M')+b[0].toFixed(1)+' '+b[1].toFixed(1)}return `<path d="${d}" fill="none" stroke="#5b88b8" stroke-width="2.5" stroke-dasharray="7 6"/>`+line(P,[275,104],DASH)+line(P,at(...P,115,30),DASH)+arc(...P,62,0,30,'30°',20)+ball(...P,12)+motion(...at(...P,34,120),30)}}];
+
+// ---------- game ----------
+const STEPS=['Motion','CS','FBD','KD'];
+const CHIPS={1:['x','y','t','n'],2:['W','N','Ff','T','F','ma','Fc'],3:['max','may','mat','man','W','N']};
+const ASK=['Is the motion straight or curved?','Draw the coordinate system','Draw the free-body diagram','Draw the kinetic diagram'];
+function draw(){
+ const r=shuffle(LIST.filter(q=>q.kind==='x')).slice(0,3),c=shuffle(LIST.filter(q=>q.kind==='t')).slice(0,3),l=[];
+ const f=Math.random()<.5;r.forEach((q,i)=>l.push(...(f?[q,c[i]]:[c[i],q])));
+ G={i:0,l,pts:0,tab:{x:[0,0,0,0],t:[0,0,0,0]}};scene()}
+function scene(){Q={q:G.l[G.i],step:0,res:[],p:{},sel:null,tried:false,done:false};
+ document.body.className='game';$('#fig').innerHTML=svg(400,204,Q.q.draw(),Q.q.story);ask();scrollTo(0,0)}
+const head=()=>`<ol class="steps">${STEPS.map((s,i)=>`<li class="${Q.res[i]||(i===Q.step?'now':'')}">${s}</li>`).join('')}</ol><div class="marks"><span>Situation <b>${G.i+1} of 6</b></span><span>Score <b>${G.pts}</b></span></div><p class="story">${Q.q.story}</p>`;
+const ACT=`<div class="fb" id="fb" role="status"></div><div class="act"><button class="btn go" id="go">Check</button><button class="btn" id="hint">Hint</button><button class="btn" id="sol">Show answer</button></div>`;
+const say=(c,h)=>{const f=$('#fb');f.className='fb '+c;f.innerHTML=h;f.scrollIntoView({block:'nearest'})};
+function mark(ok){if(Q.tried)return;Q.tried=true;Q.res[Q.step]=ok?'ok':'no';if(ok){G.pts++;G.tab[Q.q.kind][Q.step]++}}
+function ask(){
+ const s=Q.step;Q.p={};Q.sel=null;Q.tried=false;Q.done=false;
+ if(s===0){
+  $('#panel').innerHTML=head()+`<p>${ASK[0]} The green arrow shows the motion.</p><div class="seg" id="mo"><button data-v="x">Straight<br>rectilinear</button><button data-v="t">Curved<br>curvilinear</button></div><div class="fb" id="fb" role="status"></div><div class="act"><button class="btn go" id="go" hidden>Draw the CS</button></div>`;
+  $$('#mo button').forEach(b=>b.onclick=()=>{if(Q.done)return;const ok=b.dataset.v===Q.q.kind;mark(ok);b.setAttribute('aria-pressed',true);
+   if(!ok)return say('bad',Q.q.kind==='t'?'Look at the path. The direction of motion keeps changing.':'Look at the path. The direction of motion stays the same.');
+   Q.done=true;$$('#mo button').forEach(x=>x.hidden=x!==b);$('#go').hidden=false;
+   say('good',`<b>Correct.</b> ${Q.q.kind==='t'?`A curved path uses ${H('t')} and ${H('n')}.`:`A straight path uses ${H('x')} and ${H('y')}.`}`)});
+  $('#go').onclick=()=>{Q.step=1;ask()};return}
+ $('#panel').innerHTML=head()+`<p id="how"><b>${ASK[s]}.</b> Choose a label. Then tap its direction.</p><div class="pad" id="pad"></div><div class="chips" id="ch"></div>`+ACT;
+ $('#go').onclick=()=>Q.done?onward():check();
+ $('#hint').onclick=()=>say('info',HINT[s]());
+ $('#sol').onclick=()=>{mark(false);good('info')};
+ $('#pad').addEventListener('pointerdown',tap);
+ ['touchstart','touchmove'].forEach(t=>$('#pad').addEventListener(t,e=>{if(!Q.done)e.preventDefault()},{passive:false}));
+ pad()}
+// directions a student can choose. The path, its perpendicular, and level and vertical lines
+function rays(){const q=Q.q,a=[];[q.move,q.move+180,q.perp,q.perp+180,0,90,180,270,...(q.f.F!==undefined?[q.f.F,q.f.F+180]:[])].map(nm).forEach(d=>{if(!a.some(e=>gap(e,d)<8))a.push(d)});return a}
+const PX=200,PY=118;
+function pad(){
+ const q=Q.q,s=Q.step;let b='';
+ if(!Q.done)b+=rays().map(d=>line(at(PX,PY,34,d),at(PX,PY,98,d),'stroke="#a9bbd6" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"')).join('');
+ if(s>1)b+=body(q,PX,PY)+(Q.done&&s===2?angleMark(q,PX,PY,44,88):'')+bunch(46,58,axes(q),CSO(28));
+ b+=bunch(PX,PY,Q.p,s===1?CSO(78):s===2?FO(80):KO(80,zeros(q)));
+ if(s===1)b+=`<circle cx="${PX}" cy="${PY}" r="4" fill="var(--ink)"/>`;
+ $('#pad').innerHTML=svg(400,236,b,'Your diagram');
+ $('#ch').hidden=Q.done;
+ $('#ch').innerHTML=CHIPS[s].map(k=>`<button data-k="${k}" class="${k in Q.p?'on':''}" aria-pressed="${Q.sel===k}">${H(k)}${s===2?`<small>${NAME[k][2]}</small>`:''}</button>`).join('')+(s===3?`<button class="plain" id="zr">Set to zero</button>`:'')+`<button class="plain" id="rm">Remove</button>`;
+ $$('#ch [data-k]').forEach(c=>c.onclick=()=>{Q.sel=c.dataset.k;pad()});
+ $('#rm').onclick=()=>{if(!Q.sel||!(Q.sel in Q.p))return say('info','Choose a label that is on your diagram first.');delete Q.p[Q.sel];pad()};
+ if(s===3)$('#zr').onclick=()=>{if(!/^ma./.test(Q.sel||''))return say('info',`Choose ${H('max')}, ${H('may')}, ${H('mat')} or ${H('man')} first.`);Q.p[Q.sel]='zero';pad()}}
+function tap(e){
+ if(Q.done)return;e.preventDefault();if(!Q.sel)return say('info','Choose a label first.');
+ const mv=e=>{const s=$('#pad svg'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse()),x=p.x-PX,y=PY-p.y;if(Math.hypot(x,y)<16)return;
+  const a=nm(Math.atan2(y,x)/RD),d=rays().reduce((u,v)=>gap(v,a)<gap(u,a)?v:u);if(Q.p[Q.sel]!==d){Q.p[Q.sel]=d;pad()}};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+ mv(e);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+addEventListener('keydown',e=>{if(tab!=='draw'||!Q||!Q.step||Q.done||!Q.sel||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const r=rays().sort((a,b)=>a-b),i=r.indexOf(Q.p[Q.sel]);Q.p[Q.sel]=r[(i+(e.key==='ArrowLeft'?1:-1)+r.length)%r.length];pad()});
+
+const HINT={1:()=>Q.q.kind==='x'?`${H('x')} follows the motion. ${H('y')} is at 90° to it, pointing up from the surface.`:`${H('t')} follows the motion. ${H('n')} is at 90° to it, pointing to the centre ${O} on the inside of the curve.`,
+ 2:()=>`Go through this list. ${H('W')} is always there. What touches the body? A surface gives ${H('N')}. A rough surface also gives ${H('Ff')}. A cord gives ${H('T')}. A push or pull gives ${H('F')}.`,
+ 3:()=>`Look at your axes in the corner. The KD copies them and adds ${H('ma')}. Then ask if the body really accelerates in that direction.`};
+const has=k=>k in Q.p,off=(k,d)=>{const v=Q.p[k];return typeof v!=='number'||![].concat(d).some(z=>gap(v,z)<4)};
+const CHECK={
+ 1(q,w){const r=q.kind==='x',[a,b]=r?['x','y']:['t','n'];
+  if(['x','y','t','n'].some(k=>has(k)&&k!==a&&k!==b))w.push(r?`The path is straight. Use ${H('x')} and ${H('y')} only.`:`The path is curved. Use ${H('t')} and ${H('n')} only.`);
+  else if(!has(a)||!has(b))w.push(`You need two axes. Add ${H(has(a)?b:a)}.`);
+  if(has(a)&&off(a,q.move))w.push(gap(Q.p[a],q.move+180)<4?`${H(a)} points against the motion. Follow the green arrow.`:`${H(a)} must line up with the motion. Follow the green arrow.`);
+  if(has(b)&&off(b,q.perp))w.push(r?`${H('y')} must be at 90° to the motion, pointing up from the surface.`:gap(Q.p[b],q.perp+180)<4?`${H('n')} points away from the centre. It must point to ${O} on the inside of the curve.`:`${H('n')} must be at 90° to the path, pointing to ${O}.`)},
+ 2(q,w){const f=q.f;
+  if(has('ma'))w.push(`${H('ma')} is not a force. Keep it for the KD.`);
+  if(has('Fc'))w.push(`Centrifugal force is not a real force on the body. Remove ${H('Fc')}.`);
+  if(has('N')&&!('N'in f))w.push(`No surface touches the body. There is no ${H('N')}.`);
+  if(has('Ff')&&!('Ff'in f))w.push('N'in f?`The surface is smooth. There is no ${H('Ff')}.`:`No surface touches the body. There is no ${H('Ff')}.`);
+  if(has('T')&&!('T'in f))w.push(`There is no cord or cable. Remove ${H('T')}.`);
+  if(has('F')&&!('F'in f))w.push(`Nobody pushes or pulls the body. Remove ${H('F')}. The motion itself is not a force.`);
+  const miss=Object.keys(f).filter(k=>!has(k));if(miss.length)w.push(miss.length>1?`${miss.length} forces are missing. Look at everything that touches the body. Do not forget gravity.`:({W:`Gravity always acts. Add ${H('W')}.`,N:`A surface or rod touches the body. Which force does it give?`,Ff:`The surface is rough. Which force is missing?`,T:`A cord pulls the body. Which force is missing?`,F:`The question gives a push or pull. Add ${H('F')}.`})[miss[0]]);
+  for(const k in f)if(has(k)&&off(k,f[k]))w.push({W:`${H('W')} always points straight down. It does not tilt with the slope.`,N:`${H('N')} is at 90° to the surface and pushes away from it.`,Ff:`${H('Ff')} lies along the surface and acts against the motion.`,T:`${H('T')} pulls along the cord, away from the body.`,F:`Copy the direction of ${H('F')} from the picture.`}[k])},
+ 3(q,w){const r=q.kind==='x',[a,b]=r?['max','may']:['mat','man'];
+  if(has('W')||has('N'))w.push(`Forces belong on the FBD. The KD shows ${H('ma')} only.`);
+  if(['max','may','mat','man'].some(k=>has(k)&&k!==a&&k!==b))w.push(`Look at your axes in the corner. The KD must use the same letters.`);
+  else if(!has(a)||!has(b))w.push(`The KD needs both directions. Add ${H(has(a)?b:a)}.`+(r&&has(a)?' Set it to zero if there is no acceleration there.':''));
+  if(has(a)&&!(q.tz&&Q.p[a]==='zero')&&off(a,q.move))w.push(Q.p[a]==='zero'?`Nothing says the speed is constant. Do not set ${H(a)} to zero. Draw it along the motion.`:`${H(a)} must follow your ${H(r?'x':'t')} axis.`);
+  if(has(b)){if(r){if(Q.p[b]!=='zero')w.push(`The body does not leave the surface. It has no acceleration along ${H('y')}. Set ${H('may')} to zero.`)}
+   else if(Q.p[b]==='zero')w.push(`On a curve the direction of the velocity changes. ${H('man')} is not zero.`);
+   else if(off(b,q.perp))w.push(`${H('man')} must follow your ${H('n')} axis to the centre ${O}.`)}}};
+function check(){const w=[];if(!Object.keys(Q.p).length)return say('info','Your diagram is empty. Choose a label. Then tap its direction.');
+ CHECK[Q.step](Q.q,w);mark(!w.length);if(!w.length)return good('good');say('bad',w.slice(0,3).map(s=>`<div>${s}</div>`).join(''))}
+const EXTRA={loop:`${H('mat')} is drawn along ${H('t')}. The answer comes out negative, because the box is slowing down.`,low:`No force acts along ${H('t')} at the lowest point. ${H('mat')} is zero there.`,collar:`The rod can push the collar up or down. Both directions of ${H('N')} are accepted. A negative answer means it acts the other way.`,proj:`${H('mat')} is drawn along ${H('t')}. The answer comes out negative, because the ball is slowing down.`};
+function good(c){
+ const s=Q.step,q=Q.q;Q.done=true;
+ if(!(c==='good'&&s===2))Q.p=s===1?axes(q):s===2?forces(q):kin(q);
+ pad();$('#hint').hidden=$('#sol').hidden=$('#how').hidden=true;
+ const ok=c==='good'?`<div><b>Correct.</b></div>`:'';
+ if(s<3){$('#go').textContent=s===1?'Draw the FBD':'Draw the KD';
+  return say(c,ok+(s===1?`<div>${q.kind==='x'?`${H('x')} follows the motion. ${H('y')} is perpendicular to it.`:`${H('t')} follows the motion. ${H('n')} points to the centre ${O}.`}</div>`:`<div>Forces only. No ${H('ma')} here.${q.id==='collar'?' '+EXTRA.collar:''}</div>`))}
+ $('#pad').outerHTML=`<div class="sum"><div class="quad"><div><h3>Coordinate system</h3>${dCS(q)}</div><div><h3>${q.kind==='x'?'Straight path':'Curved path'}</h3><div class="note">${q.kind==='x'?`${H('x')} follows the motion. ${H('may')} is zero.`:`${H('n')} points to the centre ${O}. ${H('man')} is never zero while it moves.`}</div></div><div><h3>Free-body diagram</h3>${dFBD(q)}</div><div><h3>Kinetic diagram</h3>${dKD(q)}</div></div></div><h2>Now the equations are easy</h2><div class="eqs">${eq(q)}</div>`;
+ $('#ch').remove();$('#go').textContent=G.i===5?'See my result':'Next situation';
+ say(c,ok+(EXTRA[q.id]&&q.id!=='collar'?`<div>${EXTRA[q.id]}</div>`:`<div>The KD copies the axes and adds ${H('ma')}.</div>`));scrollTo(0,0)}
+function onward(){if(Q.step<3){Q.step++;ask();scrollTo(0,0)}else if(G.i<5){G.i++;scene()}else finale()}
+function finale(){
+ document.body.className='';let best=0;try{best=+localStorage.getItem('fbdBest')||0;if(G.pts>best)localStorage.setItem('fbdBest',G.pts)}catch(e){}
+ const tip=[`Look at the path first. Does the direction of motion change?`,`Straight uses ${H('x')} and ${H('y')}. Curved uses ${H('t')} and ${H('n')}, with ${H('n')} to the centre.`,`List what touches the body. Add ${H('W')}. Leave out ${H('ma')}.`,`Copy the axes and add ${H('ma')}. ${H('may')} is zero. ${H('man')} is not.`],g=G.tab;
+ const weak=STEPS.map((_,i)=>i).filter(i=>g.x[i]+g.t[i]<6);
+ Q=null;
+ $('#panel').innerHTML=`<p class="big">${G.pts} out of 24</p><p>${weak.length?'Marks count on the first check. Read the notes below. Then play again.':'Every diagram correct on the first check.'}${best?` Best before this round: ${best}.`:''}</p>
+ <table><tr><th>First check</th><th>Straight</th><th>Curved</th></tr>${STEPS.map((s,i)=>`<tr><td>${s}${weak.includes(i)?`<br>${tip[i]}`:''}</td><td>${g.x[i]} of 3</td><td>${g.t[i]} of 3</td></tr>`).join('')}</table>
+ <button class="btn go wide" id="again">Play again</button><button class="btn wide" id="td">Go back to Compare</button>`;
+ $('#again').onclick=()=>start('draw');$('#td').onclick=()=>start('compare');scrollTo(0,0)}
+
+function start(t){tab=t;Q=null;$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));({compare,draw})[t]();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>start(b.dataset.t));
+start(location.hash==='#draw'?'draw':'compare');
+</script>
+</body>
+</html>
